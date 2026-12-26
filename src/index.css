@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* クラス別カラー */
+  /* クラス別カラー。番号はクラス番号に対応する */
   --color-group-1: #e0e0e0;
   --color-group-2: #222222;
   --color-group-3: #e53935;
@@ -13,13 +13,7 @@
 }
 
 @theme {
-
-  /* アクセントカラー (コントロールパネル等のアクセント) */
   --color-accent: #4f46e5;
   --color-accent-ring: #a5b4fc;
-
-  /* フォントファミリー */
-  --font-sans: 'Noto Sans JP', 'Inter', system-ui, sans-serif;
+  --font-sans: "Noto Sans JP", "Inter", system-ui, sans-serif;
 }
-
-@import "./styles/google-button.css";

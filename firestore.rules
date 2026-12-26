@@ -1,0 +1,11 @@
+// 本番に設定しているルールの控え。このファイルを変えても Firebase には反映されない。
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /roster/{doc} {
+      allow read: if request.auth != null
+                  && request.auth.uid == "N87PB3hO97RVYSNdrMnk6CYaWRB3";
+      allow write: if false;
+    }
+  }
+}
