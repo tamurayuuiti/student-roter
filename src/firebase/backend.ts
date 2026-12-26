@@ -1,6 +1,6 @@
 import { FirebaseError } from "firebase/app";
 import { onAuthStateChanged, signInWithPopup, signOut } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore/lite";
 import { auth, db, provider } from "../lib/firebase";
 import {
   type Backend,
@@ -22,6 +22,8 @@ const signInFailures: Record<string, SignInFailure> = {
 const fetchFailures: Record<string, RosterFetchFailure> = {
   "permission-denied": "denied",
   unavailable: "network",
+  // firestore/lite は、サーバーに届かなかった通信の失敗を unknown として返す
+  unknown: "network",
 };
 
 function classify<T>(error: unknown, table: Record<string, T>): T | "unknown" {
